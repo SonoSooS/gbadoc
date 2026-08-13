@@ -154,19 +154,19 @@ DMA
 | 0x040000B0 | [DMA0SAD](#REG_DMA0SAD)          | 32   | DMA Controller 0 |
 | 0x040000B4 | [DMA0DAD](#REG_DMA0DAD)          | 32   | ^^ |
 | 0x040000B8 | [DMA0CNT_L](#REG_DMA0CNT_L)      | 16   | ^^ |
-| 0x040000BA | [DMA0CNT_H](#REG_DMA0CNT_H)      | 16   | ^^ |
+| 0x040000BA | [DMA0CNT_H](#REG_DMA0CNT_H)      | 16(!)| ^^ |
 | 0x040000BC | [DMA1SAD](#REG_DMA1SAD)          | 32   | DMA Controller 1 |
 | 0x040000C0 | [DMA1DAD](#REG_DMA0DAD)          | 32   | ^^ |
 | 0x040000C4 | [DMA1CNT_L](#REG_DMA0CNT_L)      | 16   | ^^ |
-| 0x040000C6 | [DMA1CNT_H](#REG_DMA0CNT_H)      | 16   | ^^ |
+| 0x040000C6 | [DMA1CNT_H](#REG_DMA0CNT_H)      | 16(!)| ^^ |
 | 0x040000C8 | [DMA2SAD](#REG_DMA1SAD)          | 32   | DMA Controller 2 |
 | 0x040000CC | [DMA2DAD](#REG_DMA0DAD)          | 32   | ^^ |
 | 0x040000D0 | [DMA2CNT_L](#REG_DMA0CNT_L)      | 16   | ^^ |
-| 0x040000D2 | [DMA2CNT_H](#REG_DMA0CNT_H)      | 16   | ^^ |
+| 0x040000D2 | [DMA2CNT_H](#REG_DMA0CNT_H)      | 16(!)| ^^ |
 | 0x040000D4 | [DMA3SAD](#REG_DMA1SAD)          | 32   | DMA Controller 3 |
 | 0x040000D8 | [DMA3DAD](#REG_DMA3DAD)          | 32   | ^^ |
 | 0x040000DC | [DMA3CNT_L](#REG_DMA0CNT_L)      | 16   | ^^ |
-| 0x040000DE | [DMA3CNT_H](#REG_DMA0CNT_H)      | 16   | ^^ |
+| 0x040000DE | [DMA3CNT_H](#REG_DMA0CNT_H)      | 16(!)| ^^ |
 
 
 <h3 id="hardware-register-summary-timer"><a class="header" href="#hardware-register-summary-timer">
@@ -1110,6 +1110,12 @@ X X <FONT COLOR="#FF0099">L L  L L L L  L L L L  L L L L</FONT> </PRE>
 </a></h2>
 
 (Note: In some places you will see the DMA control and DMA count registers depicted as a single 32-bit register called REG_DMAXCNT. I opted to treat them as two 16-bit registers for sake of clarity.)
+
+> [!CAUTION]
+> Due to an oversight in the hardware, doing an 8-bit write to either the upper or lower byte in DMACNT_H will corrupt the increment mode, and may spuriously enable or disable DMA.
+  This can be mitigated by doing either a 16-bit write to DMACNT_H, or a whole 32-bit DMACNT write instead.
+  
+>  TODO: How does the corruption exactly happen? Which exact bits get corrupted? Why does the DMA randomly start or stop when this corruption happens? Does repeat mode matter?
 
 <h3 id="REG_DMA0CNT_H"><a class="header" href="#REG_DMA0CNT_H">
 0x040000BA - REG_DMA0CNT_H (DMA0 Control Register) <br>
